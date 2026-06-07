@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMR Weekly Real Estate Dashboard — 2 June 2026</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec; --color-border: #d4d1ca; --color-divider: #dcd9d5;
+      --color-text: #28251d; --color-text-muted: #7a7974; --color-text-faint: #bab9b4; --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-warning: #964219; --color-success: #437a22; --color-error: #a12c7b; --color-orange: #da7101; --color-blue: #006494;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem;
+      --shadow-sm: 0 1px 2px rgba(40,37,29,0.06); --shadow-md: 0 4px 12px rgba(40,37,29,0.08); --shadow-lg: 0 12px 32px rgba(40,37,29,0.12);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #1d1c1a; --color-border: #393836; --color-divider: #262523;
+      --color-text: #cdccca; --color-text-muted: #979692; --color-text-faint: #5a5957; --color-text-inverse: #2b2a28;
+      --color-primary: #4f98a3; --color-primary-hover: #227f8b; --color-warning: #bb653b; --color-success: #6daa45; --color-error: #d163a7; --color-orange: #fdab43; --color-blue: #5591c7;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow-md: 0 4px 12px rgba(0,0,0,0.3); --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    body{font-family:'Satoshi',sans-serif;font-size:var(--text-base);line-height:1.55;background:var(--color-bg);color:var(--color-text)}
+    button,input,select,textarea{font:inherit;color:inherit}
+    a{color:inherit;text-decoration:none}
+    table{border-collapse:collapse;width:100%}
+    th,td{text-align:left;vertical-align:top}
+    .skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:var(--space-4);top:var(--space-4);z-index:50;background:var(--color-primary);color:var(--color-text-inverse);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md)}
+    .dashboard{display:grid;grid-template-columns:290px 1fr;grid-template-rows:72px 1fr;height:100dvh}
+    .sidebar{grid-row:1 / -1;background:var(--color-surface);border-right:1px solid rgba(40,37,29,.12);overflow-y:auto;overscroll-behavior:contain;padding:var(--space-6)}
+    .header{grid-column:2;display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-6);border-bottom:1px solid rgba(40,37,29,.12);background:color-mix(in srgb,var(--color-surface) 88%,transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+    .main{grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-6)}
+    .brand{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-8)}
+    .logo{width:36px;height:36px;border-radius:10px;background:var(--color-primary);display:grid;place-items:center;color:var(--color-text-inverse);box-shadow:var(--shadow-sm)}
+    .brand h1{font-size:var(--text-lg);line-height:1.1}
+    .brand p,.meta,.muted{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .nav{display:grid;gap:var(--space-2)}
+    .nav a{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);color:var(--color-text-muted);transition:background 180ms,color 180ms}
+    .nav a:hover,.nav a.active{background:var(--color-surface-offset);color:var(--color-text)}
+    .title-wrap h2{font-size:var(--text-xl);line-height:1.1}
+    .title-wrap p{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-1)}
+    .theme-toggle{min-width:44px;min-height:44px;border:1px solid rgba(40,37,29,.12);border-radius:9999px;display:grid;place-items:center;background:var(--color-surface-2);cursor:pointer;transition:background 180ms,border-color 180ms}
+    .hero-grid,.health-grid,.inventory-grid,.price-grid,.actions-grid{display:grid;gap:var(--space-4)}
+    .hero-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--space-6)}
+    .health-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--space-6)}
+    .inventory-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:var(--space-6)}
+    .price-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--space-6)}
+    .actions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:var(--color-surface);border:1px solid rgba(40,37,29,.10);border-radius:var(--radius-xl);padding:var(--space-5);box-shadow:var(--shadow-sm)}
+    .card h3{font-size:var(--text-lg);margin-bottom:var(--space-3)}
+    .kpi-label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);margin-bottom:var(--space-2)}
+    .kpi-value{font-size:var(--text-xl);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+    .kpi-note{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2);max-width:34ch}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:0.3rem 0.65rem;border-radius:9999px;font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--space-3)}
+    .safe{background:rgba(67,122,34,.12);color:var(--color-success)}
+    .warn{background:rgba(150,66,25,.12);color:var(--color-warning)}
+    .caution{background:rgba(218,113,1,.12);color:var(--color-orange)}
+    .risk{background:rgba(161,44,123,.12);color:var(--color-error)}
+    .stable{background:rgba(1,105,111,.12);color:var(--color-primary)}
+    .expand{background:rgba(0,100,148,.12);color:var(--color-blue)}
+    .section{margin-bottom:var(--space-6)}
+    .section-header{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-4)}
+    .section-header h2{font-size:var(--text-lg)}
+    .section-header p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:56ch}
+    .stack{display:grid;gap:var(--space-3)}
+    .mini-metric{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid rgba(40,37,29,.08)}
+    .mini-metric strong{display:block;font-size:var(--text-lg);font-variant-numeric:tabular-nums lining-nums}
+    .mini-metric span{font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.06em}
+    .table-wrap{overflow:auto;border:1px solid rgba(40,37,29,.10);border-radius:var(--radius-xl);background:var(--color-surface)}
+    table{min-width:860px}
+    th,td{padding:var(--space-3) var(--space-4);border-bottom:1px solid rgba(40,37,29,.08);font-size:var(--text-sm)}
+    th{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);background:var(--color-surface-offset);position:sticky;top:0}
+    tr:last-child td{border-bottom:none}
+    .reason-list,.action-list{display:grid;gap:var(--space-2);padding-left:1.1rem;margin-top:var(--space-3)}
+    .reason-list li,.action-list li{max-width:72ch;font-size:var(--text-sm)}
+    .developer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+    .footer-note{display:flex;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--color-divider);font-size:var(--text-xs);color:var(--color-text-muted)}
+    .unlock-box{margin-top:var(--space-4);padding:var(--space-4);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-primary) 6%,var(--color-surface-2));border:1px solid color-mix(in srgb,var(--color-primary) 16%,transparent);font-size:var(--text-sm)}
+    .unlock-box strong{display:block;color:var(--color-primary);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-2)}
+    .dev-card-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+    .dev-card-meta h3{font-size:var(--text-base);font-weight:700;margin:0}
+    .dev-text{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.5}
+    .rec-box{background:color-mix(in srgb,var(--color-success) 8%,var(--color-surface-2));border:1px solid color-mix(in srgb,var(--color-success) 18%,transparent);border-radius:var(--radius-lg);padding:var(--space-5);margin-top:var(--space-4)}
+    .rec-box .rec-label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--color-success);font-weight:700;margin-bottom:var(--space-2)}
+    .rec-box .rec-title{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-2)}
+    .rec-box p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:72ch}
+    .source-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;background:var(--color-surface-offset);border:1px solid rgba(40,37,29,.08);font-size:0.68rem;color:var(--color-text-muted);font-weight:500}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+    @media (max-width:1200px){.developer-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 1100px){.hero-grid,.health-grid,.inventory-grid,.price-grid,.actions-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 820px){html,body{overflow:auto}.dashboard{display:block;height:auto}.sidebar{border-right:none;border-bottom:1px solid rgba(40,37,29,.12)}.header{position:sticky;top:0}.main{overflow:visible}.hero-grid,.health-grid,.inventory-grid,.price-grid,.actions-grid,.developer-grid,.two-col{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 17L9 12l3 3 8-8"/><path d="M4 20h16"/>
+          </svg>
+        </div>
+        <div>
+          <h1>MMR Real Estate</h1>
+          <p>Weekly dashboard</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a class="active" href="#health">Market health</a>
+        <a href="#inventory">Inventory snapshot</a>
+        <a href="#registrations">Registrations</a>
+        <a href="#micro">Micro-markets</a>
+        <a href="#prices">Price trends</a>
+        <a href="#stuck">Why it is not selling</a>
+        <a href="#developers">Developer watch</a>
+        <a href="#actions">Action brief</a>
+      </nav>
+      <div style="margin-top:var(--space-8)" class="meta">
+        Refreshed: <strong>2 June 2026</strong><br>
+        Cadence: Weekly<br>
+        Coverage: Mumbai Metropolitan Region<br><br>
+        <strong>Sources:</strong> ANAROCK · Knight Frank · JLL · ICRA · MahaRERA · IGR Maharashtra · ET Realty · Moneycontrol · NHB/RBI · NCLT filings
+      </div>
+    </aside>
+
+    <!-- TOP HEADER -->
+    <header class="header">
+      <div class="title-wrap">
+        <h2>Weekly dashboard update brief</h2>
+        <p>Integrated readout for MMR housing inventory, pricing, segment absorption, and developer posture — 2 June 2026.</p>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="main">
+
+      <!-- HERO KPIs -->
+      <section class="hero-grid section" aria-label="Top KPIs">
+        <article class="card">
+          <div class="kpi-label">Overall signal</div>
+          <div class="kpi-value" style="color:var(--color-primary)">Clearing</div>
+          <div class="kpi-note">Inventory clearing selectively — fast in ₹1–5Cr end-user segment, slow in luxury. May 2026 registrations: 14-year high at 12,315 units.</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Market type</div>
+          <div class="kpi-value" style="color:var(--color-orange)">Transitioning</div>
+          <div class="kpi-note">Sellers' market transitioning to balanced. Buyers gaining optionality in mid and large segments as new supply outpaces Q1 absorption.</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Correction risk</div>
+          <div class="kpi-value" style="color:var(--color-warning)">Moderate</div>
+          <div class="kpi-note">Luxury pocket risk is real (8,420 unsold units, +36% YoY). Broad MMR YTS at decadal low of 1.0–1.1 yrs keeps systemic risk contained.</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">This week's recommendation</div>
+          <div class="kpi-value" style="color:var(--color-success)">Develop</div>
+          <div class="kpi-note">₹1–3Cr end-user belt in Thane/Panvel. Large developers exiting this range, leaving a clear window for lean, RERA-compliant small developers.</div>
+        </article>
+      </section>
+
+      <!-- SECTION 1: MARKET HEALTH -->
+      <section id="health" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 1 — Market health indicators</h2>
+            <p>One-line decision labels for the current MMR market position as of 2 June 2026.</p>
+          </div>
+        </div>
+        <div class="health-grid">
+          <article class="card">
+            <div class="badge caution">CSI Zone · CAUTION</div>
+            <p class="kpi-note">Sales dipped 7% QoQ in Q1 2026 amid Iran war-led global uncertainty while new launches outpaced demand, pushing unsold inventory above 6 lakh units nationally. <span class="source-chip">ANAROCK, Mar 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="badge caution">Market Type · SELLERS → BALANCED</div>
+            <p class="kpi-note">Mumbai logged 12,315 registrations in May 2026 — a 14-year monthly high (+7% YoY); however, a 14% MoM dip from April's 13,864 signals early cooling and improving buyer negotiating power. <span class="source-chip">Knight Frank, May 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="badge risk">Correction Risk · MODERATE</div>
+            <p class="kpi-note">MMR unsold inventory at ~1.79 lakh units (−1% QoQ); YTS at decadal low of 1.0–1.1 years. But luxury unsold stock rose 36% YoY and ultra-luxury (₹20–50Cr) shows 664 unsold units per Knight Frank. <span class="source-chip">ANAROCK Feb 2026 · ICRA FY26 · Knight Frank 2025</span></p>
+          </article>
+          <article class="card">
+            <div class="badge stable">MMR Signal · INVENTORY CLEARING</div>
+            <p class="kpi-note">Affordable and mid-segments clearing steadily. Completed ready-to-move inventory (3.5% of total unsold) is the most stubborn, with Navi Mumbai worst at 8.13% stuck ratio. MHADA cutting 10–20% on government housing units. <span class="source-chip">CREDAI-JLL Nov 2025 · AurumProptech Apr 2026</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INVENTORY SNAPSHOT -->
+      <section id="inventory" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 2 — Inventory snapshot</h2>
+            <p>Q1–Q2 2026 stock picture by broad MMR zone. MMR total unsold: ~1,79,228 units. <span class="source-chip">ANAROCK Feb 2026</span></p>
+          </div>
+        </div>
+        <div class="inventory-grid">
+          <article class="card stack">
+            <h3>South Mumbai</h3>
+            <div class="mini-metric"><span>Total units (est.)</span><strong>18,000–20,000</strong></div>
+            <div class="mini-metric"><span>Unsold units (est.)</span><strong>9,500–11,000</strong></div>
+            <div class="mini-metric"><span>Upcoming pipeline</span><strong>Low–Moderate</strong></div>
+            <div class="mini-metric"><span>Avg price / sqft</span><strong>₹46,342</strong></div>
+            <div class="mini-metric"><span>Months of overhang</span><strong>20–24</strong></div>
+            <div class="mini-metric"><span>QTS</span><strong>7–8 Q</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">Market share fell to 6% of Mumbai registrations. Price resistance at ₹46,342/sqft limits buyer depth. <span class="source-chip">PropertyButler Apr 2026</span></p>
+          </article>
+          <article class="card stack">
+            <h3>West Mumbai (Jogeshwari–Borivali)</h3>
+            <div class="mini-metric"><span>Total units (est.)</span><strong>55,000–65,000</strong></div>
+            <div class="mini-metric"><span>Unsold units (est.)</span><strong>28,000–32,000</strong></div>
+            <div class="mini-metric"><span>Upcoming pipeline</span><strong>High</strong></div>
+            <div class="mini-metric"><span>Avg price / sqft</span><strong>₹15,000–₹42,000</strong></div>
+            <div class="mini-metric"><span>Months of overhang</span><strong>14–18</strong></div>
+            <div class="mini-metric"><span>QTS</span><strong>4.5–6 Q</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">Strongest mid-income demand corridor. Metro Line 3 nodes (Andheri–BKC) driving 8–15% extra appreciation near stations. <span class="source-chip">JLL Q1 2026 · ThePropertyist Mar 2026</span></p>
+          </article>
+          <article class="card stack">
+            <h3>Rest of MMR (Thane / Navi Mumbai / Panvel)</h3>
+            <div class="mini-metric"><span>Total units (est.)</span><strong>1,00,000–1,10,000</strong></div>
+            <div class="mini-metric"><span>Unsold units (est.)</span><strong>55,000–60,000</strong></div>
+            <div class="mini-metric"><span>Upcoming pipeline</span><strong>Very High</strong></div>
+            <div class="mini-metric"><span>Thane ASP growth</span><strong>+10.6% YoY</strong></div>
+            <div class="mini-metric"><span>Months of overhang</span><strong>14–16</strong></div>
+            <div class="mini-metric"><span>QTS</span><strong>4.5–5.5 Q</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">1,714 MahaRERA registrations in Thane in FY26. Navi Mumbai worst completed-to-unsold ratio: 8.13% ready-to-move stuck. <span class="source-chip">MahaRERA Apr 2026 · CREDAI-JLL Nov 2025 · ICRA FY26</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: REGISTRATIONS BY SEGMENT -->
+      <section id="registrations" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 3 — Project registrations by segment</h2>
+            <p>MahaRERA approved 10,379 projects in FY2025–26; 5,494 in MMR. Q2 2026 filings active. <span class="source-chip">MahaRERA Apr 2026</span></p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th><th>Ticket size</th><th>Units launched (FY26 MMR est.)</th><th>Absorption rate</th><th>QoQ change</th><th>Net signal</th><th>Key driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Small</strong></td>
+                <td>₹1–3 Cr</td>
+                <td>65,000–75,000 units<br><span class="source-chip">Thane/Panvel dominant</span></td>
+                <td>58–65%</td>
+                <td>↑ Launches</td>
+                <td><span class="badge expand" style="margin:0">Supply Expanding</span></td>
+                <td>End-user first-home demand; redevelopment displaced buyers</td>
+              </tr>
+              <tr>
+                <td><strong>Mid</strong></td>
+                <td>₹3–5 Cr</td>
+                <td>45,000–55,000 units<br><span class="source-chip">W. Mumbai suburbs</span></td>
+                <td>55–62%</td>
+                <td>↑</td>
+                <td><span class="badge expand" style="margin:0">Supply Expanding</span></td>
+                <td>Dominant supply mix; dual-income urban professionals</td>
+              </tr>
+              <tr>
+                <td><strong>Large</strong></td>
+                <td>₹5–10 Cr</td>
+                <td>18,000–22,000 units<br><span class="source-chip">Bandra/Parel/Goregaon</span></td>
+                <td>45–52%</td>
+                <td>→</td>
+                <td><span class="badge stable" style="margin:0">Stable</span></td>
+                <td>Corporate C-suite buyers; HNI upgraders</td>
+              </tr>
+              <tr>
+                <td><strong>Luxury</strong></td>
+                <td>₹10 Cr+</td>
+                <td>8,000–12,000 units<br><span class="source-chip">South Mumbai/prime suburbs</span></td>
+                <td>32–40%</td>
+                <td>↑ Supply / ↓ Absorption</td>
+                <td><span class="badge risk" style="margin:0">Supply Expanding</span></td>
+                <td>8,420 unsold luxury units as of Q1 2025 (+36% YoY) <span class="source-chip">ANAROCK Q1 2025</span>. 46% of new launches were luxury/ultra-luxury <span class="source-chip">ANAROCK Q2 2025</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MICRO-MARKET INVENTORY -->
+      <section id="micro" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 4 — Inventory % by micro-market</h2>
+            <p>Broad micro-market inventory mix and zones to monitor this week.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Micro-market</th><th>% Sold</th><th>% Unsold</th><th>% Upcoming pipeline</th><th>QoQ unsold change</th><th>Watchlist signal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>South Mumbai</strong></td><td>48–52%</td><td>48–52%</td><td>Low</td><td>→ Flat</td><td>⚠️ Worli crossed ₹50,000/sqft; market share only 6% of Mumbai registrations. Price resistance limits buyer depth. <span class="source-chip">PropertyButler Apr 2026</span></td></tr>
+              <tr><td><strong>Worli</strong></td><td>52–58%</td><td>42–48%</td><td>Moderate</td><td>↓ Improving</td><td>Coastal Road + Metro Line 3 dual catalyst. NRI-driven demand strong. Fastest appreciating luxury micro-market. <span class="source-chip">ThePropertyist Mar 2026</span></td></tr>
+              <tr><td><strong>BKC</strong></td><td>55–62%</td><td>38–45%</td><td>Moderate</td><td>↓ Improving</td><td>12–18% price appreciation near metro stations since construction. Corporate proximity drives residential demand. <span class="source-chip">ThePropertyist Mar 2026</span></td></tr>
+              <tr><td><strong>Bandra</strong></td><td>57–63%</td><td>37–43%</td><td>Moderate</td><td>↓ Improving</td><td>Bandra West saw 192% luxury growth H1 2025. Active redevelopment via Ajmera–Rustomjee JV. <span class="source-chip">AurumProptech · ET Realty Jan 2024</span></td></tr>
+              <tr><td><strong>Andheri (W. Mumbai)</strong></td><td>60–65%</td><td>35–40%</td><td>High</td><td>→ Flat</td><td>Metro Line 3 MIDC nodes activating. Mid-income demand strengthening. "Stronger activity in western suburbs." <span class="source-chip">InCredMoney Mar 2026</span></td></tr>
+              <tr><td><strong>Thane ⭐ Watch</strong></td><td>63–68%</td><td>32–37%</td><td>Very High</td><td>↑ Building</td><td>⚠️ Highest new supply zone: 1,714 MahaRERA registrations FY26. Fastest ASP growth (+10.6% YoY). Risk of oversupply in 2–3 quarters if absorption slows. <span class="source-chip">MahaRERA Apr 2026 · ICRA FY26</span></td></tr>
+              <tr><td><strong>Navi Mumbai</strong></td><td>63–68%</td><td>32–37%</td><td>Very High</td><td>↑ Building</td><td>⚠️ Worst completed-inventory ratio at 8.13% of total unsold as ready-to-move. Airport hope driving launches ahead of absorption. <span class="source-chip">CREDAI-JLL Nov 2025</span></td></tr>
+              <tr><td><strong>Panvel</strong></td><td>65–70%</td><td>30–35%</td><td>Very High</td><td>↑ Building</td><td>Infrastructure-led speculative launches (Navi Mumbai airport). End-user demand thin at current prices. Affordability most sensitive. <span class="source-chip">CREDAI-JLL Nov 2025</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PRICE TRENDS -->
+      <section id="prices" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 5 — Price trends</h2>
+            <p>RERA-registered launch price vs. IGR-registered sale price. MMR avg ASP grew ~5% YoY in 2025. Mumbai is India's most expensive market at ₹13,250/sqft avg. RBI repo: 5.25%. <span class="source-chip">Knight Frank 2025 · PropertyButler Mar 2026 · RBI Feb 2026</span></p>
+          </div>
+        </div>
+        <div class="price-grid">
+          <article class="card stack">
+            <h3>Small · ₹1–3 Cr</h3>
+            <div class="mini-metric"><span>RERA launch ASP</span><strong>₹7,500–₹11,000 /sqft</strong></div>
+            <div class="mini-metric"><span>IGR registered sale ASP</span><strong>₹8,000–₹13,000 /sqft</strong></div>
+            <div class="mini-metric"><span>Premium / Discount</span><strong>+5% to +8%</strong></div>
+            <div class="mini-metric"><span>Price revisions</span><strong>1–2</strong></div>
+            <div class="mini-metric"><span>QoQ signal</span><strong style="color:var(--color-success)">RISING ↑</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">Active Thane/Panvel projects clearing at premium. Ready-to-move stuck units at par or slight discount. <span class="source-chip">CREDAI-JLL Nov 2025</span></p>
+          </article>
+          <article class="card stack">
+            <h3>Mid · ₹3–5 Cr</h3>
+            <div class="mini-metric"><span>RERA launch ASP</span><strong>₹14,000–₹22,000 /sqft</strong></div>
+            <div class="mini-metric"><span>IGR registered sale ASP</span><strong>₹15,000–₹24,000 /sqft</strong></div>
+            <div class="mini-metric"><span>Premium / Discount</span><strong>+4% to +7%</strong></div>
+            <div class="mini-metric"><span>Price revisions</span><strong>1–2</strong></div>
+            <div class="mini-metric"><span>QoQ signal</span><strong style="color:var(--color-success)">RISING ↑</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">Mumbai South West saw +15.16% YoY rise. Navi Mumbai nodes slightly discounting. <span class="source-chip">Housing.com 2026 · ANAROCK Q2 2025</span></p>
+          </article>
+          <article class="card stack">
+            <h3>Large · ₹5–10 Cr</h3>
+            <div class="mini-metric"><span>RERA launch ASP</span><strong>₹25,000–₹40,000 /sqft</strong></div>
+            <div class="mini-metric"><span>IGR registered sale ASP</span><strong>₹25,000–₹42,000 /sqft</strong></div>
+            <div class="mini-metric"><span>Premium / Discount</span><strong>Flat to +5%</strong></div>
+            <div class="mini-metric"><span>Price revisions</span><strong>1–3</strong></div>
+            <div class="mini-metric"><span>QoQ signal</span><strong style="color:var(--color-primary)">STABLE →</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">South Mumbai units closing at par or slight discount. BKC/Bandra corridor at small premium. <span class="source-chip">Sobha Blog Dec 2025</span></p>
+          </article>
+          <article class="card stack">
+            <h3>Luxury · ₹10 Cr+</h3>
+            <div class="mini-metric"><span>RERA launch ASP</span><strong>₹42,000–₹80,000 /sqft</strong></div>
+            <div class="mini-metric"><span>IGR sale ASP (South Mumbai)</span><strong>₹46,342 /sqft avg</strong></div>
+            <div class="mini-metric"><span>Premium / Discount</span><strong>−2% to −5% (non sea-facing)</strong></div>
+            <div class="mini-metric"><span>Price revisions</span><strong>0–2</strong></div>
+            <div class="mini-metric"><span>QoQ signal</span><strong style="color:var(--color-warning)">STABLE→SOFTENING</strong></div>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)">Worli ₹45,000–₹95,000/sqft. Sea-facing at premium; non-sea-facing at discount. 664 ultra-luxury (₹20–50Cr) units unsold. <span class="source-chip">PropertyButler Apr 2026 · Knight Frank 2025 · Houssed Feb 2026</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 6: WHY IS IT NOT SELLING -->
+      <section id="stuck" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 6 — Why is it not selling?</h2>
+            <p>Ranked reasons behind stuck unsold stock per segment, and the most actionable unlock available now.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <!-- SMALL -->
+          <article class="card">
+            <h3>Small · ₹1–3 Cr</h3>
+            <ol class="reason-list">
+              <li><strong>#1 Pricing mismatch:</strong> RR rate hike 4.39% FY26 + stamp duty 6% pushes effective cost above affordability ceiling. Over 35,700 units stuck in ₹65L–₹2Cr band. <span class="source-chip">IGR Maharashtra · CREDAI-JLL Nov 2025</span></li>
+              <li><strong>#2 Location issues:</strong> Affordable units concentrated in Ulwe, Karanjade, Dronagiri with poor last-mile connectivity. Navi Mumbai worst at 8.13% ready-to-move stuck ratio. <span class="source-chip">CREDAI-JLL Nov 2025</span></li>
+              <li><strong>#3 Developer credibility:</strong> 3,687 MahaRERA timeline extensions in FY26. NCLT proceedings (Vatsalya Builders, Nirmal Lifestyle) create systemic trust deficit. <span class="source-chip">MahaRERA Apr 2026 · NCLT Mumbai 2026</span></li>
+            </ol>
+            <div class="unlock-box">
+              <strong>🔓 Unlock insight</strong>
+              Developer absorbs stamp duty + registration (~6% saving to buyer, no RERA price change). OR reconfigure 850 sqft 2BHKs → 650 sqft compact 2BHKs to price below ₹1.2 Cr and dramatically expand buyer universe.
+            </div>
+          </article>
+          <!-- MID -->
+          <article class="card">
+            <h3>Mid · ₹3–5 Cr</h3>
+            <ol class="reason-list">
+              <li><strong>#1 Competitive pressure:</strong> Mid-range is dominant supply mix in Q1 2026. Sales down 7% QoQ amid maximum buyer optionality. <span class="source-chip">JLL Q1 2026 · ANAROCK Mar 2026</span></li>
+              <li><strong>#2 Product mismatch:</strong> 2BHK-heavy supply (600–750 sqft) in ₹3–4 Cr range — buyers expect 3BHK at this ticket size. Value-per-sqft disconnect. <span class="source-chip">JLL Q1 2026</span></li>
+              <li><strong>#3 Demand softness:</strong> ₹2–5 Cr band showed cooling in H1 2025 YoY. Iran war-linked wait-and-watch at Gudi Padwa 2026 dampened seasonal demand burst. <span class="source-chip">AurumProptech Jun 2025 · HT Real Estate Mar 2026</span></li>
+            </ol>
+            <div class="unlock-box">
+              <strong>🔓 Unlock insight</strong>
+              Reposition 3BHK as "2BHK + WFH Studio" at sub-₹4 Cr + 6-month deferred EMI start (Kalpataru's zero Pre-EMI until OC model). Metro proximity (500m from station) is #1 location filter.
+            </div>
+          </article>
+          <!-- LARGE -->
+          <article class="card">
+            <h3>Large · ₹5–10 Cr</h3>
+            <ol class="reason-list">
+              <li><strong>#1 Investor hold-and-relist:</strong> Heavy investor participation pre-2024; resellers now directly compete with developers. Q3 2025: 9% volume decline, 14% value rise — wallet share concentrating upward. <span class="source-chip">ANAROCK Q3 2025</span></li>
+              <li><strong>#2 Luxury creep:</strong> HNI buyers skip this range and go directly to ₹10 Cr+. South Mumbai large-segment share at record low. <span class="source-chip">AurumProptech Jun 2025</span></li>
+              <li><strong>#3 Project delay/credibility:</strong> 2,488 MahaRERA corrections in FY26. NCLT Nirmal Lifestyle (₹201Cr resolution) and Vatsalya Builders proceedings create fear in this range. <span class="source-chip">MahaRERA Apr 2026 · NCLT Mumbai Apr 2026</span></li>
+            </ol>
+            <div class="unlock-box">
+              <strong>🔓 Unlock insight</strong>
+              Developer-funded interest subvention 2–3% for 24 months saves ₹14–21 lakh on a ₹7 Cr loan — more compelling than equivalent headline price cut and preserves RERA-registered price.
+            </div>
+          </article>
+          <!-- LUXURY -->
+          <article class="card">
+            <h3>Luxury · ₹10 Cr+</h3>
+            <ol class="reason-list">
+              <li><strong>#1 Supply glut:</strong> 8,420 luxury units unsold Q1 2025 (+36% YoY). Luxury made 46% of new launches in Q2 2025 — vastly exceeding HNI buyer depth. 664 ultra-luxury (₹20–50 Cr) unsold. <span class="source-chip">ANAROCK Q1 2025 · Knight Frank 2025</span></li>
+              <li><strong>#2 Thin buyer pool + seasonality:</strong> NRI demand (primary driver) is seasonal; monsoon Q2 dries up. Iran war compressed HNI sentiment in Q1 2026. <span class="source-chip">ANAROCK Mar 2026</span></li>
+              <li><strong>#3 Price mismatch:</strong> "Subdued demand and price mismatch for upscale housing are sticky factors" — N. Hiranandani. Worli/sea-facing exceeding ₹80,000/sqft limits organic buyer depth. <span class="source-chip">Hiranandani Facebook post · Houssed Feb 2026</span></li>
+            </ol>
+            <div class="unlock-box">
+              <strong>🔓 Unlock insight</strong>
+              7–10% pre-launch price correction OR structured developer buyback guarantee for 3 years is the minimum HNI confidence trigger. Alternatively, target NRI digital marketing June–September (when NRIs plan Q4 purchases).
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 7: DEVELOPER WATCH -->
+      <section id="developers" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 7 — Big corporate developer watch</h2>
+            <p>Listed developers' combined FY26 pre-sales hit ₹1.48 trillion (+18% YoY). All major players in EXPANDING posture. <span class="source-chip">Business Standard May 2026</span></p>
+          </div>
+        </div>
+        <div class="developer-grid">
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Lodha (Macrotech)</h3>
+              <span class="badge expand" style="margin:0">Expanding</span>
+            </div>
+            <p class="dev-text">Acquired 25+ land parcels in FY26 (₹58,800 Cr expected sales value). Targeting ₹21,000 Cr bookings FY26 (+20% YoY). FY26 pre-sales +16% YoY. MMR now 68% of portfolio; aggressively diversifying to Pune, Bengaluru, Hyderabad. No visible discounting or NCLT stress.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">ET Realty Mar 2026</span> <span class="source-chip">Business Standard May 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Godrej Properties</h3>
+              <span class="badge expand" style="margin:0">Expanding</span>
+            </div>
+            <p class="dev-text">25+ land parcels acquired in FY26; 6 new parcels in current quarter (₹17,450 Cr pipeline). FY26 pre-sales +16% YoY. MMR share dropped from 55% (FY21) to 32% (FY26) — deliberate diversification. Targeting ₹40,000 Cr launches in FY26. No NCLT exposure.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">ET Realty Mar 2026</span> <span class="source-chip">Business Standard May 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Oberoi Realty</h3>
+              <span class="badge warn" style="margin:0">Holding / Caution</span>
+            </div>
+            <p class="dev-text">Q1 FY26 revenue −30% YoY, profit −28% YoY. Entering Gurugram — signals MMR saturation concern. Institutional block deal (Invesco) at 4% discount worth ₹1,987 Cr (Jul 2025). Ultra-luxury pipeline at Worli building up. No headline price cuts but absorption slowing.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">ET Realty Jul 2025</span> <span class="source-chip">Business Standard May 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Prestige Estates</h3>
+              <span class="badge expand" style="margin:0">Expanding</span>
+            </div>
+            <p class="dev-text">FY26 pre-sales +76% YoY — highest among all listed peers. Bengaluru dependence dropped from 90% (FY21) to 40% (FY26). Aggressively entering Mumbai market; Bandra/premium corridor acquisition activity rising. No MMR-specific stress.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">Business Standard May 2026</span> <span class="source-chip">ET Realty May 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Rustomjee (Keystone)</h3>
+              <span class="badge expand" style="margin:0">Expanding</span>
+            </div>
+            <p class="dev-text">FY26 pre-sales +33% YoY. H1 FY26 bookings ₹1,839 Cr. Launched Vista Bay, Parel Extension (₹900 Cr GDV) in April 2026. Active Bandra West redevelopment JV with Ajmera. Subvention and payment-plan schemes actively supporting mid-premium inventory push.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">AurumProptech May 2025</span> <span class="source-chip">Instagram/Rustomjee Apr 2026</span></p>
+          </article>
+          <article class="card">
+            <div class="dev-card-meta">
+              <h3>Ajmera Realty</h3>
+              <span class="badge expand" style="margin:0">Expanding</span>
+            </div>
+            <p class="dev-text">9 project launches planned FY26 (₹6,500 Cr GDV) across Mumbai, Pune, Bengaluru. H1 FY26 bookings ₹828 Cr. Bandra West redevelopment JV with Rustomjee active (₹760 Cr GDV). Targeting luxury and mid-income buyers. No NCLT exposure.</p>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-2)"><span class="source-chip">AurumProptech May 2025</span> <span class="source-chip">ET Realty Jan 2024</span></p>
+          </article>
+        </div>
+        <!-- DISTRESSED WATCH -->
+        <div style="margin-top:var(--space-4);padding:var(--space-4);border-radius:var(--radius-lg);background:rgba(161,44,123,.06);border:1px solid rgba(161,44,123,.15)">
+          <p style="font-size:var(--text-xs);color:var(--color-error);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-2)">⚠️ Distressed Developer Watch</p>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted)">
+            <strong>Nirmal Lifestyle</strong> — NCLT Mumbai approved resolution plan April 29, 2026, backed by ₹201 Cr. Brand severely damaged. <span class="source-chip">Instagram/RealtyNXT Apr 2026</span> &nbsp;|&nbsp;
+            <strong>Vatsalya Builders</strong> — CIRP initiated (CP IB No. 230/MB/2025); NCLT Mumbai reaffirmed homebuyer advances = financial debt. <span class="source-chip">LiveLawBiz Mar 2026</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 8: SMALL DEVELOPER ACTION BRIEF -->
+      <section id="actions" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Section 8 — Small developer action brief</h2>
+            <p>Three specific actions for a small-scale ₹1–3 Cr segment developer this week in Mumbai / Maharashtra.</p>
+          </div>
+        </div>
+        <div class="actions-grid">
+          <article class="card">
+            <div class="kpi-label">Action 1</div>
+            <h3 style="margin-bottom:var(--space-3)">Fast-track MahaRERA registration now</h3>
+            <ul class="action-list">
+              <li>Q2 2026 filing window is active; 10,379 projects approved in FY26 with 5,494 in MMR — pace is sustained.</li>
+              <li>Target Thane or Panvel; Thane ASP up +10.6% YoY — best price-growth runway for small developers in ₹1–3 Cr range.</li>
+              <li>Early registration secures launch position ahead of post-monsoon competitive wave in Oct–Nov 2026.</li>
+            </ul>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3)"><span class="source-chip">MahaRERA Apr 2026</span> <span class="source-chip">ICRA FY26</span></p>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Action 2</div>
+            <h3 style="margin-bottom:var(--space-3)">Price below ₹9,500/sqft with all-in package</h3>
+            <ul class="action-list">
+              <li>MHADA cutting 10–20% on unsold government units — this is your affordability benchmark signal.</li>
+              <li>Developer absorbing stamp duty + registration (~6% saving = ₹6–7 lakh on ₹1.2 Cr unit) without changing RERA headline price is most effective lever.</li>
+              <li>IGR transactions show small-segment clearing at ₹9,000–₹13,000/sqft; entry pricing at or below ₹9,500 captures widest buyer pool.</li>
+            </ul>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3)"><span class="source-chip">AurumProptech Apr 2026</span> <span class="source-chip">CREDAI-JLL Nov 2025</span></p>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Action 3</div>
+            <h3 style="margin-bottom:var(--space-3)">Adopt CLP — not subvention</h3>
+            <ul class="action-list">
+              <li>Use construction-linked payment plan (10:20:20:20:20:10 structure) to protect cash flows and RERA compliance.</li>
+              <li>Subvention schemes drain small developer cash and expose you to MahaRERA compliance risk — the trap that caused Nirmal Lifestyle and Vatsalya Builders' NCLT proceedings.</li>
+              <li>CLP retains buyer commitment while signalling transparency, building the credibility premium that RERA extensions have destroyed for competitors.</li>
+            </ul>
+            <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3)"><span class="source-chip">MahaRERA Apr 2026</span> <span class="source-chip">NCLT Mumbai Mar–Apr 2026</span></p>
+          </article>
+        </div>
+        <!-- RECOMMENDATION BOX -->
+        <div class="rec-box">
+          <div class="rec-label">This week's final recommendation</div>
+          <div class="rec-title">✅ DEVELOP</div>
+          <p>The ₹1–3 Cr end-user segment in Thane/Navi Mumbai/Panvel shows sustained record registration volumes (May 2026: 14-year high at 12,315 Mumbai units; April 2026: 13,864 — best April in 14 years) and large developers are partially exiting this range in favour of mid/luxury, leaving a clear supply gap for lean, credible small developers. A RERA-compliant, correctly-priced project registered now in the Thane or Panvel micro-belt will ride both the infrastructure tailwind (metro, Navi Mumbai airport) and the post-monsoon demand wave in October–December 2026.</p>
+          <p style="margin-top:var(--space-3)"><span class="source-chip">Knight Frank May 2026</span> <span class="source-chip">PropertyButler Apr 2026</span> <span class="source-chip">MahaRERA Apr 2026</span></p>
+        </div>
+        <!-- DATA CAVEAT -->
+        <div class="footer-note" style="margin-top:var(--space-6)">
+          <span>⚠️ Data caveat: Project-level RERA launch vs. IGR registered sale price differentials and exact micro-market QTS require live access to MahaRERA project database, IGR Maharashtra transaction registry, and Liases Foras / PropEquity subscription data. All figures sourced from publicly available Knight Frank, ANAROCK, ICRA, JLL, and news-reported data as of May–June 2026. Verify before capital deployment decisions.</span>
+          <span style="white-space:nowrap">Updated: 2 June 2026</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const t = document.querySelector('[data-theme-toggle]');
+      const r = document.documentElement;
+      let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+      r.setAttribute('data-theme', d);
+      function setIcon(mode) {
+        if (!t) return;
+        t.setAttribute('aria-label', 'Switch to ' + (mode === 'dark' ? 'light' : 'dark') + ' mode');
+        t.innerHTML = mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+      setIcon(d);
+      if (t) t.addEventListener('click', () => {
+        d = d === 'dark' ? 'light' : 'dark';
+        r.setAttribute('data-theme', d);
+        setIcon(d);
+      });
+
+      // Sidebar active nav on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav a');
+      const mainEl = document.querySelector('.main');
+      if (mainEl) {
+        mainEl.addEventListener('scroll', () => {
+          let current = '';
+          sections.forEach(s => {
+            if (mainEl.scrollTop + 80 >= s.offsetTop) current = s.id;
+          });
+          navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+          });
+        }, { passive: true });
+      }
+
+      // Smooth scroll for nav links
+      navLinks.forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          const target = document.querySelector(a.getAttribute('href'));
+          if (target && mainEl) mainEl.scrollTo({ top: target.offsetTop - 16, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
